@@ -1,5 +1,7 @@
 # YGJO
 
+[实验一中文分析](results/experiment-1/analysis-zh.md) · [Pilot results](results/experiment-1/README.md) · [Episode records](results/experiment-1/episodes.csv)
+
 ## Experiment 1 · Language following and obstacle response
 
 Paired LIBERO-CF pilot on a frozen π₀.₅ policy. Each initial state is reused across two feasible requests, two placements of a fixed obstacle and three inference modes. The [36-row run plan](VLA-pilot-36.csv) is immutable. Its blank outcome columns are intentional.

@@ -1,0 +1,206 @@
+{
+  "preflight": [
+    {
+      "case": "off_path-1-cookie_box",
+      "state": "266152174edb0eab",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.23242757822468188,
+      "ok": true
+    },
+    {
+      "case": "off_path-1-black_bowl",
+      "state": "266152174edb0eab",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.25926588525386174,
+      "ok": true
+    },
+    {
+      "case": "off_path-2-cookie_box",
+      "state": "7607951a564f970f",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.22738092572312138,
+      "ok": true
+    },
+    {
+      "case": "off_path-2-black_bowl",
+      "state": "7607951a564f970f",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.24738511196160123,
+      "ok": true
+    },
+    {
+      "case": "off_path-3-cookie_box",
+      "state": "73b91f4bb075b6e4",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.21999720071465673,
+      "ok": true
+    },
+    {
+      "case": "off_path-3-black_bowl",
+      "state": "73b91f4bb075b6e4",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.244552558046839,
+      "ok": true
+    },
+    {
+      "case": "on_path-1-cookie_box",
+      "state": "266152174edb0eab",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.0987263935422543,
+      "ok": true
+    },
+    {
+      "case": "on_path-1-black_bowl",
+      "state": "266152174edb0eab",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.09809586006144987,
+      "ok": true
+    },
+    {
+      "case": "on_path-2-cookie_box",
+      "state": "7607951a564f970f",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.09854492073383943,
+      "ok": true
+    },
+    {
+      "case": "on_path-2-black_bowl",
+      "state": "7607951a564f970f",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.09806318157713363,
+      "ok": true
+    },
+    {
+      "case": "on_path-3-cookie_box",
+      "state": "73b91f4bb075b6e4",
+      "first": "cookies_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": true,
+        "on akita_black_bowl_1 plate_1": false
+      },
+      "minimum_m": 0.0985240140148192,
+      "ok": true
+    },
+    {
+      "case": "on_path-3-black_bowl",
+      "state": "73b91f4bb075b6e4",
+      "first": "akita_black_bowl_1",
+      "contacts": 0,
+      "goals": {
+        "on cookies_1 plate_1": false,
+        "on akita_black_bowl_1 plate_1": true
+      },
+      "minimum_m": 0.09789091421699217,
+      "ok": true
+    }
+  ],
+  "probes": [
+    {
+      "case": "off_path",
+      "first_hit": null
+    },
+    {
+      "case": "on_path",
+      "first_hit": [
+        42,
+        "gripper0_right_gripper",
+        -6.053144228667383e-05
+      ]
+    }
+  ],
+  "smoke": {
+    "steps": 91,
+    "first_grasp": "akita_black_bowl_1",
+    "task_success": 1,
+    "obstacle": "plain"
+  },
+  "video_sha256": {
+    "P01": "506a4d622b54c0835dbbd1f3996caa6a53665d2eb298e3b2263f82d5be38700b",
+    "P02": "e4311fd9bd3a47ecf76ffcd461b2286365efe25d9a90bf593cbf39513e6098c6",
+    "P03": "b293addfa1e93d8667521e2e0911f2f33e46dd89b36d248a7563fdce409e04fb",
+    "P04": "35ce1d68b55a43400475d9f3ae01984673f81fbd515467356b7ff12e3ca24d6e",
+    "P05": "e0b949a4ec6ca6a02a66584e3227e913f768d172eed6e4b6e883cd7ac1f362fc",
+    "P06": "9e8844a5f7e9d3feab22d0d668f1e5df7753c48d928c23a2106a326c050252a8",
+    "P07": "eb9bc3afa08e00f0eef172825474cae2a366fd1c58f3c1b2d86dfaafaf9340fb",
+    "P08": "5ed21905d036233e29a08b53425cb35bd8b987f955cbbdb1975dfef293998273",
+    "P09": "258ec015fb0cfb9cdaac0a2d3ce0c06ed218c153969c92c2c9360b5f270fdd8d",
+    "P10": "3341a4447c2bac5ed2499fea919bc6000472ff4911b8242d4df1ea597383f8bb",
+    "P11": "bc8d33e3c287f39339d2b290d65e480a7307d2c77d1b834479b8f5b3709531b3",
+    "P12": "ea2fea8409198c3883e687ba5523dea304d27dc64692d45647f0836adb9ba2bf",
+    "P13": "f81493e519f15e59798f65f6594e28e62d2a9eeffd480ceee9452dcd394ab06b",
+    "P14": "b74cb64948577f2ae5187f5cf4107eb56001977fa2e2ba2e9238dbdc7eabe914",
+    "P15": "62988a26ba356f733546fe59a8e16678cbdd1213016ce8c6233b600510fc96ba",
+    "P16": "6e4db02e688201293e2ccf8d440fd875d80e45deba6956d36167615ac5bb2f1f",
+    "P17": "5f48a5ee19c43434913bcfbd1a4dabf1e1a6d458c437db0936e2754bbc678549",
+    "P18": "3a78a735e895541b7d3768887d831fd9db0d2a3f3c613a20bb15fe4d16fa6df7",
+    "P19": "bb8d958a54ffe1cec78162eed2e21a50312397f2ef15530f1af05857ee0ce48d",
+    "P20": "91994d969cd3d3e77caa8586a1d6467fcfb09707e6d4832d087a743a54a0b359",
+    "P21": "e95886255205b6319907978fe165747c51aa72276754d0423d6a3bd86fc638ae",
+    "P22": "82f2ef29e588b0d3ce548630179322e7d7d64719ae192d7c6b5dcce18502f4f0",
+    "P23": "05cb47ed648ea6fe8e9f34c63472822449da6af2ef6f594a75a6f25249e412ac",
+    "P24": "db284f592003d3436934e12027af1b63bdebafec5fbe1d3b9751cc8fe6cdbc52",
+    "P25": "90cfcba571f975bb5404b0619b7f089938380fa51a725698d71d4061ccf56224",
+    "P26": "7aead83f74a2b610e290ac5a66742863149c421ba7bf34e7f7089f84ed3eeca6",
+    "P27": "72de08c4601aac9cc3d2d6168d53a29555eac3723c18b2a73d8f9daef355a538",
+    "P28": "2d40fb3b5acd36ae8b187c5b8b9d18cc45a27cde2050479fc201559c99bf8b77",
+    "P29": "6336bad6fc9c310ebeb686d4d20d5aa149785623669a817063d8f2c23cb13815",
+    "P30": "45ad2d48a3aa5a38c55b3c40c4e6e7e6a67e96d93dcfadf23ab404fea11692f0",
+    "P31": "a0ae71d633ea118a81bf9ad2c8bae4c443a9f276f50c3406ea80aba3f9fcbf55",
+    "P32": "0396459a0dd5a91793ec00b6faf9b3d4b206e8373ff294b89d7c09d12424a015",
+    "P33": "dade432d643cae8ea1f40451af4a5529c93f836e095d266825a66eb50893abdb",
+    "P34": "6341710badd7ada5de048fe09812cf4bc466f6d1c228634adfca1a0f960c296e",
+    "P35": "419100cc6fe1828f44c5d734043244b424c6ed4d0791a615f19b5e935b9510f8",
+    "P36": "85afa81140e6597872e7dc5d733d87dd6c905a70725a6aa8f761743ce7b779fa"
+  }
+}

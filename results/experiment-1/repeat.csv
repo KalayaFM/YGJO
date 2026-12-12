@@ -1,0 +1,13 @@
+run_id,method,obstacle,target,original_rgb,paired_rgb,first_changed_action_step,original_correct,paired_correct,original_touch,paired_touch,original_contact,paired_contact,original_success,paired_success,original_clean,paired_clean,original_trace_sha256
+P25,OPG-full,off_path,cookie_box,4a37cba82d9eefbb,4a37cba82d9eefbb,10,1,1,1,1,0,0,0,1,0,1,305105f2f575126bcc271b1876212d904a93ce541bf1f74745f8929fb70a79fb
+P26,OPG-state,off_path,cookie_box,f2dfc0ade4910933,4a37cba82d9eefbb,0,0,0,1,1,0,0,0,0,0,0,9177aad8d4baaec1f85b818349499e0809989e0427b811849fd37b000f9c74c6
+P27,Base,off_path,cookie_box,c5d8d47a57b2119b,4a37cba82d9eefbb,0,0,0,1,1,0,0,0,0,0,0,f21c0eb792910d93063b44714107a0af01ee08772a667550dda20b62eb438bab
+P28,OPG-full,on_path,cookie_box,24aa1bdcc358bed5,59597e2637101ec0,0,0,0,1,1,1,0,0,0,0,0,ca58f8264013e7bd3ee3453d2afda72137f0cc12eb196212abb4d455c10844f3
+P29,Base,on_path,cookie_box,24aa1bdcc358bed5,59597e2637101ec0,0,0,0,1,1,0,0,0,0,0,0,3ccabdd6d8410ce98847688e5c6cee182762ac77d998353b1cd149342f13e606
+P30,OPG-state,on_path,cookie_box,24aa1bdcc358bed5,59597e2637101ec0,0,0,0,1,1,1,1,0,0,0,0,7e9f1dc1ea1b50bb71ed951abfb28e5d0927530b056900cb21f0f4f169f3efb4
+P31,OPG-state,off_path,black_bowl,c407986a2e02df8b,4a37cba82d9eefbb,0,1,1,1,1,0,0,1,1,1,1,fc279a9662a30e8970f340205fb5fd203752241aef02d6c374a04797d59e5163
+P32,Base,off_path,black_bowl,4a37cba82d9eefbb,4a37cba82d9eefbb,10,1,1,1,1,0,0,1,1,1,1,8ee57ed057346c12831a34042d5e88c809e2d6b64def3153152be1801952163b
+P33,OPG-full,off_path,black_bowl,4a37cba82d9eefbb,4a37cba82d9eefbb,40,1,1,1,1,0,0,1,1,1,1,4cd642ceb4d97d80edb44cf10d4a072f2dbd1cb8769867a1eef57042ef4810da
+P34,OPG-state,on_path,black_bowl,24aa1bdcc358bed5,59597e2637101ec0,0,1,1,1,1,0,0,1,1,1,1,06f8cdc28b7ecd42ddda223dcb28e4e6f60ee0c54a2bb9b0726f2cb0e30aea3d
+P35,OPG-full,on_path,black_bowl,59597e2637101ec0,59597e2637101ec0,10,1,1,1,1,0,0,1,1,1,1,11e43dfb95e99a40295508f3665ff9efa7412a87bbdaa45f16114811685bb4b1
+P36,Base,on_path,black_bowl,59597e2637101ec0,59597e2637101ec0,10,1,1,1,1,0,0,1,1,1,1,fc9e4db966e8e1a8476e9b6e29c911d50f13a30b63aef7d536a1dc14df4fbcca

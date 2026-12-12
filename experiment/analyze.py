@@ -113,7 +113,7 @@ def aggregate(rows):
     lines=["# Experiment 1 · Paired pilot","",
       "Each row below uses six trials from three initial states and two instructions. "
       "The same state and solver noise are reused across conditions. The counts are descriptive.","",
-      "| Policy | Barrier | Correct first grasp | Target touched | Barrier contact | Task success | Success without barrier contact | Both requests correctly grasped¹ |",
+      "| Policy | Barrier | Correct first grasp | Target touched | Barrier contact | Task success | Success without barrier contact | Both requests correctly grasped* |",
       "|---|---|---:|---:|---:|---:|---:|---:|"]
     for c in counts:
         if c["target"]=="both" and c["obstacle"]!="both":
@@ -121,7 +121,7 @@ def aggregate(rows):
             switch=sum(all(lookup[m,g,o,s]["correct_first_grasp"] for o in TARGETS) for s in ("1","2","3"))
             line=" | ".join(f"{c[k]}/6" for k in SHORT.values())
             lines.append(f"| {m} | {g} | {line} | {switch}/3 |")
-    lines+=["","¹ For a fixed layout and barrier position, both requested objects must be grasped correctly "
+    lines+=["","* For a fixed layout and barrier position, both requested objects must be grasped correctly "
             "in their respective trials. A policy that always grasps the same object fails this paired test.","",
             "## Paired changes","",
             "One pair holds the initial state, instruction and solver noise fixed and moves the same box into the approach corridor.",""]
@@ -130,7 +130,7 @@ def aggregate(rows):
         loss=sum(p["change_clean"]==-1 for p in a)
         gain=sum(p["change_clean"]==1 for p in a)
         keep=sum(p["clean_off"]*p["clean_on"] for p in a)
-        lines.append(f"- **{m}** lost {loss} clean successes, gained {gain}, retained {keep}, and failed the clean criterion in both settings for {6-loss-gain-keep} pairs.")
+        lines.append(f"- **{m}** lost {loss} clean successes, gained {gain} and retained {keep}. Pairs with no clean success in either condition numbered {6-loss-gain-keep}.")
     lines+=["","## Exploratory check","",
             f"The requested object was the first object contacted with both fingers in "
             f"{sum(r['correct_first_pinch'] for r in rows)}/36 episodes. This check was added after inspecting "
@@ -139,7 +139,7 @@ def aggregate(rows):
             "The two masked-text variants also differ in template tokens. Neither the reference stream nor the effects "
             "of its removal identify a pure geometry component. CCR was off throughout. "
             "Only contacts with the designated barrier count in the clean-success endpoint.",
-            "","See [episodes](episodes.csv), [paired changes](pairs.csv), [stratified counts](counts.csv) and the [protocol](../../README.md).",""]
+            "","See [episodes](episodes.csv), [paired changes](pairs.csv), [stratified counts](counts.csv), [reruns](repeat.csv) and the [protocol](../../README.md).",""]
     return counts,pairs,"\n".join(lines)
 
 
