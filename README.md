@@ -37,6 +37,12 @@ The pilot automatically resumes completed run IDs in `runs/pilot`. For a distinc
 
 Use pairwise outcomes within each layout. These 36 episodes have only three initial states and one scene template. A failure to lift the requested object can reflect approach or grasp execution. The experiment does not establish that a learned causal component has been isolated. A comparison against a trained baseline and trained CofactVLA would require matched fine-tuning.
 
+### Provenance of the reported run
+
+The first pass used commit `d43cecd`. The first two layouts matched byte for byte at initialization. The audit detected minor EGL rendering variation in layout 3 despite matching simulation states. We retained the first pass, added per-condition initial frame caching in `86cfc6d`, and repeated the entire third layout before scoring. The primary analysis uses P01–P24 from the first pass and P25–P36 from the rerun. No outcomes were used to select individual repeats. Subsequent observations always come from the current closed-loop state. Small rendering differences can accumulate across the rollout.
+
+With both sets of raw logs, `python3 experiment/repeat.py --out runs/audit` compares each of the 12 reruns against `runs/first-pass`. The additional two-finger contact endpoint is exploratory. A pinch on the correct object does not by itself establish a stable grasp.
+
 ### Sources
 
 - [VLA-CF](https://github.com/yuffish/VLA-CF/tree/8280a500a01f7f7d45efe202cb416ca362aa8c1a) supplies the scene, initial states and goal predicates.

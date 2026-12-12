@@ -65,6 +65,13 @@ def audit(folder):
         row["max_penetration_mm"]=round(max([0.]+[-1000*h[2] for h in hits]),4)
         row["contact_parts"]="|".join(sorted(set(h[1] for h in hits)))
         row["other_goal_at_end"]=int(any(v for key,v in trace[-1]["goals"].items() if key!=row["goal_predicate"]))
+        # Exploratory diagnostic, distinct from stable grasp and task success.
+        first_touch=next((v["held"] for v in trace if v["held"]), [])
+        row["first_pinch"]="|".join(sorted(first_touch)) or "none"
+        row["correct_first_pinch"]=int(first_touch==[TARGET_IDS[row["target"]]])
+        row["initial_changed_channels"]=packet.get("render_check",{}).get("changed_channels",0)
+        row["initial_max_delta"]=packet.get("render_check",{}).get("max_delta",0)
+        assert row["initial_changed_channels"]<=100 and row["initial_max_delta"]<=2
         row["first_noise"]=chunks[0]["noise"]
         row["trace_sha256"]=hashlib.sha256(raw).hexdigest()
         rows.append(row)
@@ -90,6 +97,7 @@ def aggregate(rows):
                 assert len(a)==3*(1+(g=="both"))*(1+(obj=="both"))
                 counts.append(dict(method=m,obstacle=g,target=obj,n=len(a),
                        **{SHORT[k]:sum(t[k] for t in a) for k in FIELDS},
+                       first_pinch_correct=sum(t["correct_first_pinch"] for t in a),
                        no_grasp=sum(t["first_grasp"]=="none" for t in a),
                        wrong_grasp=sum(t["first_grasp"]!="none" and not t["correct_first_grasp"] for t in a),
                        contact_at_least_2_steps=sum(t["contact_control_steps"]>=2 for t in a),
@@ -123,7 +131,11 @@ def aggregate(rows):
         gain=sum(p["change_clean"]==1 for p in a)
         keep=sum(p["clean_off"]*p["clean_on"] for p in a)
         lines.append(f"- **{m}** lost {loss} clean successes, gained {gain}, retained {keep}, and failed the clean criterion in both settings for {6-loss-gain-keep} pairs.")
-    lines+=["","Three layouts in one task template are insufficient to estimate generalization. "
+    lines+=["","## Exploratory check","",
+            f"The requested object was the first object contacted with both fingers in "
+            f"{sum(r['correct_first_pinch'] for r in rows)}/36 episodes. This check was added after inspecting "
+            "the first pass. It measures initial targeting, not a stable lift or successful delivery.",
+            "", "Three layouts in one task template are insufficient to estimate generalization. "
             "The two masked-text variants also differ in template tokens. Neither the reference stream nor the effects "
             "of its removal identify a pure geometry component. CCR was off throughout. "
             "Only contacts with the designated barrier count in the clean-success endpoint.",
