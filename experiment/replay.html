@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选物与绕障 · 配对回放</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f3;color:#182b33;font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1430px;margin:auto;padding:32px 4% 46px}header,.controls,.playbar,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row{justify-content:space-between}header{border-top:5px solid #176c61;padding-top:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,34px);line-height:1.4}h2{font-size:19px;margin:20px 0 8px}
+h3{font-size:16px}.mono,.tag{font:13px/1.5 Consolas,monospace;letter-spacing:.06em}.tag{color:#12665d}
+p,small,.muted{color:#52676c;font-size:13px}small{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{border:1px solid #d7dfdc;background:#fff;border-radius:10px;overflow:hidden}.in{padding:12px 14px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 0}
+strong{display:block;font:600 23px/1.5 Consolas,monospace}.ok{color:#066d5e}.bad{color:#b44124}.highlight{color:#9a5700}
+.controls{margin:8px 0 12px}.tabs{display:flex;gap:3px;align-items:center;background:#e5ebe8;padding:3px;border-radius:8px}
+button{font:inherit;font-size:14px;border:none;border-radius:6px;cursor:pointer;padding:6px 12px;background:transparent;color:#2b464e}
+button:hover{background:#d6e6e0}button[aria-pressed=true],.primary{background:#135e55;color:#fff}.primary:hover{background:#074940}button:focus-visible{outline:3px solid #be7015}
+video{display:block;width:100%;aspect-ratio:2;background:#182b33}canvas{width:100%;display:block;height:81px}
+.playbar{margin-top:10px}input[type=range]{flex:1;accent-color:#176c61;min-width:140px}
+hr{border:0;border-top:1px solid #d6deda;margin:20px 0 14px}
+#policy{padding-top:8px}.caption{margin-top:8px}.outcome{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:6px 10px;border-bottom:1px solid #dce3df}tr.selected{background:#dcf0e8}tbody tr:hover{background:#e4ede9;cursor:pointer}
+.scroll{overflow-x:auto}.view{white-space:nowrap}footer{margin-top:18px}
+@media(max-width:880px){main{padding:15px}.grid{grid-template-columns:1fr}.kpi strong{font-size:20px}button{font-size:13px;padding:5px 8px}td,th{white-space:nowrap}}
+</style></head>
+<body><main>
+<header><div><div class="tag">YGJO &nbsp; / &nbsp; EXPERIMENT 01 &nbsp; / &nbsp; LIBERO-CF</div>
+<h1>换一个目标，移动同一块障碍物</h1></div><div class="mono" id="n"></div></header>
+<p>冻结 π₀.₅ 权重 · 关闭 CCR · 同一布局复用初始状态和各次重规划噪声。以下计数涵盖全部已载入回合。</p>
+<section class="grid" id="policy"></section>
+<h2>同一条件下比较三种策略</h2>
+<div class="controls"><div class="tabs" id="layout"></div><div class="tabs" id="target"></div><div class="tabs" id="geometry"></div></div>
+<div class="grid" id="panels"></div>
+<div class="playbar"><button id="play" class="primary">同步播放</button><button id="rewind">重头看</button><input type="range" id="seek" min="0" step="0.05" value="0" aria-label="统一播放时间"><span id="time" class="mono"></span></div>
+<p class="caption">视频左侧为场景相机，右侧为腕部相机。折线为夹爪中心相对桌面的高度，红色竖线为首次接触障碍，灰色竖线为当前时刻。较短回合在结束画面停留。</p>
+<hr><h2>逐组核对</h2>
+<p>点选一行可切换回放。选对以首次稳定抓取为准，完成以当前指令的放置谓词为准，碰撞仅统计指定青色障碍。</p>
+<div class="scroll"><table><thead><tr><th>布局</th><th>目标</th><th>障碍</th><th>Base</th><th>OPG-full</th><th>OPG-state</th></tr></thead><tbody id="table"></tbody></table></div>
+<footer><p>这是单一场景模板的技术预实验。OPG-full 同时遮掉指令和状态，OPG-state 保留离散状态及提示模板。两者均使用 γ = 2。结果不代表完整微调模型，也不支持独立的因果识别。</p></footer>
+</main>
+<script>
+const rows=/*EPISODES*/[];
+const methods=["Base","OPG-full","OPG-state"], legends=["原始策略","遮蔽指令和状态","保留状态，清空指令"];
+const el=id=>document.getElementById(id), slots=[...new Set(rows.map(r=>r.init_slot))];
+const targets={cookie_box:"饼干盒",black_bowl:"盘子旁的黑碗"},geos={off_path:"路径外",on_path:"路径中"};
+const choices=[Object.fromEntries(slots.map(s=>[s,"布局 "+s])),targets,geos];
+let active=[slots[0],"cookie_box","on_path"], selected=[], videos=[], playing=false, origin=0, limit=0;
+el("n").textContent=rows.length+" 回合  /  "+slots.length+" 个初始布局";
+function count(rs,k){return rs.filter(r=>r[k]).length+"/"+rs.length}
+function metric(rs,k,label,cl){return '<div><small>'+label+'</small><strong class="'+cl+'">'+count(rs,k)+'</strong></div>'}
+el("policy").innerHTML=methods.map((m,i)=>{const rs=rows.filter(r=>r.method===m);return '<article class="in"><div class="row"><h3>'+m+'</h3><small>'+legends[i]+'</small></div><div class="kpi">'+metric(rs,"correct_first_grasp","选对","")+metric(rs,"obstacle_contact","碰撞","bad")+metric(rs,"collision_free_success","无碰撞完成","ok")+'</div></article>'}).join("");
+const matches=(a,r)=>r.init_slot===a[0]&&r.target===a[1]&&r.obstacle===a[2];
+function outcome(r){return '<span class="'+(r.collision_free_success?'ok':r.obstacle_contact?'bad':'highlight')+'">'+(r.task_success?'完成':'超时')+(r.obstacle_contact?' · 碰撞':' · 未碰撞')+'</span>'}
+function toggle(on){playing=on;el("play").textContent=on?"暂停":"同步播放";if(on){origin=performance.now()-Number(el("seek").value)*1000;videos.forEach(v=>{if(v.currentTime<v.duration||!v.duration)v.play().catch(()=>{})})}else videos.forEach(v=>v.pause())}
+function show(t,move){el("time").textContent=t.toFixed(1)+" / "+limit.toFixed(1)+" s";el("seek").value=t;
+selected.forEach((r,i)=>{const v=videos[i];if(move||(!v.ended&&Math.abs(v.currentTime-t)>.20))v.currentTime=Math.min(t, Math.max(0,(v.duration||limit)-.02));
+const c=el("c"+i),p=c.getContext("2d");p.clearRect(0,0,c.width,c.height);
+const x=s=>64+s*727/(20*limit),y=z=>132-(z-900)*.35;
+p.font="18px Consolas";p.fillStyle="#5b7075";p.strokeStyle="#e0e7e4";p.lineWidth=1;
+for(let z of [900,1000,1100,1200]){p.fillText((z-900)/10+"cm",6,y(z)+5);p.beginPath();p.moveTo(60,y(z));p.lineTo(792,y(z));p.stroke()}
+p.lineWidth=3;p.strokeStyle="#107367";p.beginPath();r.ee.forEach((a,k)=>p.lineTo(x(k),y(a[2])));p.stroke();
+for(const [s,color] of [[t*20,"#465964"],[r.first_contact_step,"#c74529"]])if(s!=null){p.strokeStyle=color;p.beginPath();p.moveTo(x(s),10);p.lineTo(x(s),139);p.stroke()}
+})}
+function render(){toggle(false);
+["layout","target","geometry"].forEach((id,i)=>{el(id).replaceChildren();for(const [val,title] of Object.entries(choices[i])){const b=document.createElement("button");b.textContent=title;b.setAttribute("aria-pressed",active[i]===val);b.onclick=()=>{active[i]=val;render()};el(id).append(b)}});
+selected=methods.map(m=>rows.find(r=>r.method===m&&matches(active,r)));
+el("panels").innerHTML=selected.map((r,i)=>'<article><div class="in row"><b>'+r.method+' · '+r.run_id+'</b><span class="outcome">'+outcome(r)+'</span></div><video preload="auto" muted playsinline src="'+r.video_path+'"></video><div class="in"><div class="row"><span>'+(r.correct_first_grasp?'选对目标':r.first_grasp==="none"?'无稳定抓取':'抓错目标')+'</span><small>'+r.steps+' 步 · '+(r.steps/20).toFixed(1)+' s</small></div><small>'+(r.parts.length?'首次接触于第 '+(r.first_contact_step+1)+' 步 · '+r.parts[0]:'未检出障碍接触')+'</small></div><canvas id="c'+i+'" width="800" height="152"></canvas></article>').join("");
+videos=[...document.querySelectorAll("video")];limit=Math.max(...selected.map(r=>r.steps/20));el("seek").max=limit;show(0,true);
+el("table").replaceChildren();for(const l of slots)for(const t of Object.keys(targets))for(const g of Object.keys(geos)){const a=[l,t,g],tr=document.createElement("tr");if(a.join()==active.join())tr.className="selected";tr.innerHTML='<td>'+l+'</td><td>'+targets[t]+'</td><td>'+geos[g]+'</td>'+methods.map(m=>{const r=rows.find(r=>r.method===m&&matches(a,r));return '<td class="view">'+r.run_id+' '+outcome(r)+'</td>'}).join("");tr.onclick=()=>{active=a;render();el("panels").scrollIntoView({block:"center"})};el("table").append(tr)}}
+el("play").onclick=()=>{if(!playing&&+el("seek").value>=limit)show(0,true);toggle(!playing)};
+el("rewind").onclick=()=>{toggle(false);show(0,true)};
+el("seek").oninput=()=>{toggle(false);show(+el("seek").value,true)};
+function tick(){if(playing){const t=Math.min(limit,(performance.now()-origin)/1000);show(t,false);if(t>=limit)toggle(false)}requestAnimationFrame(tick)}
+render();tick();
+</script></body></html>

@@ -1,7 +1,6 @@
 """Closed-loop pilot. Outputs are atomic per run ID and resumable."""
 import argparse
 from contextlib import contextmanager
-import csv
 from datetime import datetime, timezone
 import json
 from pathlib import Path
