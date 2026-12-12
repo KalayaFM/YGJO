@@ -1,0 +1,26 @@
+# Local research material, third-party trees, credentials and large artifacts
+/VLA-*.md
+/deps/
+/assets/
+/runs/
+/logs/
+/.cache/
+/.tools/
+/.sim/
+/.policy/
+/.venv*/
+/.local/
+/.env*
+/.vscode/
+**/__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.tar.gz
+*.bundle
+*.pem
+*.key
+*id_rsa*
+*.log
