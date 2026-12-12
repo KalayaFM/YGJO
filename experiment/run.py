@@ -43,14 +43,28 @@ def episode(env, row, out, predict, horizon=220):
     start_time = time.perf_counter()
     records, inference, xyz, clip = [], [], [], []
     images = []
-    first_rgb = _key(frames(o))
+    # Match both cameras bit-for-bit across policies and goals. On some EGL
+    # drivers, repeated rendering of an identical state differs in a few bytes.
+    # Never reuse later views, which depend on this policy's closed-loop actions.
+    start = frames(o)
+    cache = out / f"start-{st}-{row['obstacle']}.npy"
+    if not cache.exists():
+        np.save(cache, start, allow_pickle=False)
+    shared = np.load(cache, allow_pickle=False)
+    assert start.shape == shared.shape and start.dtype == shared.dtype
+    diff = np.abs(start.astype(np.int16) - shared)
+    render_check = {"rendered":_key(start),"max_delta":int(diff.max()),
+                    "changed_channels":int(np.count_nonzero(diff))}
+    if diff.max()>2 or np.count_nonzero(diff)>100:
+        raise RuntimeError(f"Nontrivial initial view mismatch: {render_check}")
+    first_rgb = _key(shared)
     init_q = proprio(o).tolist()
     try:
         for step in range(horizon):
             track.step = step
             xyz.append(o["robot0_eef_pos"].copy())
             if step%2 == 0:
-                views = frames(o)
+                views = shared if step == 0 else frames(o)
                 images.append(np.concatenate(views, axis=1))
             if step%10 == 0:
                 pred = predict(dict(frames=views.tobytes(),state=proprio(o).tolist(),
@@ -92,7 +106,7 @@ def episode(env, row, out, predict, horizon=220):
                   first_contact_step=track.hits[0][0] if hit else None, clip_fraction=round(float(np.mean(clip)),5),
                   mean_opg_delta=round(float(np.mean([i["shift"] for i in inference])),5),
                   peak_allocated_gib=round(max(i["peak_gb"] for i in inference),2))
-    packet = dict(result=result, inference=inference, prompt=TASKS[row["target"]], noise_seed=int(row["noise_seed"]),
+    packet = dict(result=result, render_check=render_check, inference=inference, prompt=TASKS[row["target"]], noise_seed=int(row["noise_seed"]),
                   initial_state=state.tolist(),proprio=init_q,contacts=track.hits,trace=records,
                   utc=datetime.now(timezone.utc).isoformat())
     tmp = log.with_suffix(".tmp")
